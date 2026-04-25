@@ -1,0 +1,191 @@
+:root {
+  --item-h: 80px;
+  --win-h: 400px;
+  --rail-w: 72px;
+  --font-sz: 60px;
+  --gap: 8px;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --item-h: 52px;
+    --win-h: 260px;
+    --rail-w: 48px;
+    --font-sz: 40px;
+    --gap: 5px;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080808;
+  height: 100dvh;
+  width: 100vw;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Courier New', Courier, monospace;
+  user-select: none;
+}
+
+.screen {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* the glowing bar behind the active digit row */
+.highlight-bar {
+  position: absolute;
+  left: 50%;
+  top: 46.5%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: var(--item-h);
+  background: rgba(255, 255, 255, 0.04);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (max-width: 600px) {
+  .highlight-bar { width: 360px; }
+}
+
+.clock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  z-index: 2;
+}
+
+.rail-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.rail-pair {
+  display: flex;
+  gap: var(--gap);
+}
+
+/* the visible window for each digit rail */
+.rail-wrapper {
+  width: var(--rail-w);
+  height: var(--win-h);
+  overflow: hidden;
+  position: relative;
+
+  /* fade digits above and below current */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0,0,0,0.15) 18%,
+    rgba(0,0,0,0.5) 30%,
+    rgba(0,0,0,0.9) 40%,
+    black 46%,
+    black 54%,
+    rgba(0,0,0,0.9) 60%,
+    rgba(0,0,0,0.5) 70%,
+    rgba(0,0,0,0.15) 82%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0,0,0,0.15) 18%,
+    rgba(0,0,0,0.5) 30%,
+    rgba(0,0,0,0.9) 40%,
+    black 46%,
+    black 54%,
+    rgba(0,0,0,0.9) 60%,
+    rgba(0,0,0,0.5) 70%,
+    rgba(0,0,0,0.15) 82%,
+    transparent 100%
+  );
+}
+
+/* the scrolling column of digits */
+.rail-inner {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.rail-number {
+  height: var(--item-h);
+  width: var(--rail-w);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-sz);
+  font-weight: 300;
+  color: #ffffff;
+  letter-spacing: -2px;
+  flex-shrink: 0;
+}
+
+/* colon separator */
+.separator {
+  font-size: var(--font-sz);
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.25);
+  line-height: 1;
+  padding-bottom: 8px;
+  letter-spacing: 0;
+}
+
+/* date below */
+.date-line {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.3);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+  .rail-group { gap: 10px; }
+  .separator { font-size: 32px; }
+  .date-line { font-size: 11px; letter-spacing: 2px; }
+}
+
+
+/* screensaver state — dims everything when idle */
+body.screensaver {
+  cursor: none;
+}
+
+body.screensaver .date-line {
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+body.screensaver .rail-number {
+  color: rgba(255, 255, 255, 0.4);
+  transition: color 1s ease;
+}
+
+body.screensaver .separator {
+  opacity: 0.1;
+  transition: opacity 1s ease;
+}
+
+body.screensaver .highlight-bar {
+  opacity: 0;
+  transition: opacity 1s ease;
+}

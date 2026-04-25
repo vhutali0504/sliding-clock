@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Clock</title>
+  <link rel="stylesheet" href="Main.css" />
+</head>
+<body>
+  <div class="screen">
+
+    <!-- highlight bar that sits in the center of the rails -->
+    <div class="highlight-bar"></div>
+
+    <div class="clock">
+      <div class="rail-group">
+
+        <div class="rail-pair">
+          <div class="rail-wrapper"><div class="rail-inner" id="rail-0"></div></div>
+          <div class="rail-wrapper"><div class="rail-inner" id="rail-1"></div></div>
+        </div>
+
+        <div class="separator">:</div>
+
+        <div class="rail-pair">
+          <div class="rail-wrapper"><div class="rail-inner" id="rail-2"></div></div>
+          <div class="rail-wrapper"><div class="rail-inner" id="rail-3"></div></div>
+        </div>
+
+        <div class="separator">:</div>
+
+        <div class="rail-pair">
+          <div class="rail-wrapper"><div class="rail-inner" id="rail-4"></div></div>
+          <div class="rail-wrapper"><div class="rail-inner" id="rail-5"></div></div>
+        </div>
+
+      </div>
+
+      <div class="date-line" id="date"></div>
+    </div>
+
+  </div>
+  <script src="index.js"></script>
+</body>
+</html>
